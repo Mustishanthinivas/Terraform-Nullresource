@@ -10,7 +10,7 @@ resource "null_resource" "provision_public_servers" {
       type        = "ssh"
       user        = "ubuntu"
       private_key = file("new-key.pem")
-      host        = aws_instance.public_servers[count.index].public_ip
+      host        = aws_instance.public-servers[count.index].public_ip
       timeout     = "5m"
     }
   }
@@ -28,7 +28,7 @@ resource "null_resource" "provision_public_servers" {
       type        = "ssh"
       user        = "ubuntu"
       private_key = file("new-key.pem")
-      host        = aws_instance.public_servers[count.index].public_ip
+      host        = aws_instance.public-servers[count.index].public_ip
       timeout     = "5m"
     }
   }
@@ -36,9 +36,9 @@ resource "null_resource" "provision_public_servers" {
   # Save public IP locally
   provisioner "local-exec" {
     command = <<EOF
-echo "${aws_instance.public_servers[count.index].public_ip}" >> public_server_details.txt
+echo "${aws_instance.public-servers[count.index].public_ip}" >> public_server_details.txt
 EOF
   }
 
-  depends_on = [aws_instance.public_servers]
+  depends_on = [aws_instance.public-servers]
 }
