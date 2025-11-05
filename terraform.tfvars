@@ -1,0 +1,10 @@
+region              = "us-east-1"
+profile             = "default"
+vpc_name            = "DevopsTerraform"
+cidr_block          = "10.20.0.0/16"
+azs                 = ["us-east-1a", "us-east-1b", "us-east-1c", ]
+public_subnet_cidr  = ["10.20.1.0/24", "10.20.2.0/24", "10.20.3.0/24", "10.20.4.0/24"]
+private_subnet_cidr = ["10.20.10.0/24", "10.20.20.0/24", "10.20.30.0/24", "10.20.40.0/24"]
+key_name            = "new-key"
+instance_type       = "t3.micro"
+imagename           = "ami-0ecb62995f68bb549"
